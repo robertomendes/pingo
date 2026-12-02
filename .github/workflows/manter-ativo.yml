@@ -1,0 +1,34 @@
+name: Manter o Supabase ativo
+
+# O plano grátis do Supabase pausa o projeto após ~7 dias sem uso.
+# Este ping diário faz uma consulta leve no banco (função public.ping).
+# Se falhar, o GitHub manda e-mail avisando — sinal de que o banco caiu.
+
+on:
+  schedule:
+    - cron: '17 9,21 * * *'   # 06:17 e 18:17 em Brasília
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: config.js
+          sparse-checkout-cone-mode: false
+      - name: Ping no banco
+        run: |
+          URL=$(grep -oE "supabaseUrl:\s*'[^']+'" config.js | cut -d"'" -f2)
+          KEY=$(grep -oE "supabaseAnonKey:\s*'[^']+'" config.js | cut -d"'" -f2)
+          for tentativa in 1 2 3; do
+            codigo=$(curl -s -o resposta.txt -w '%{http_code}' --max-time 30 \
+              -X POST "$URL/rest/v1/rpc/ping" \
+              -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
+            echo "Tentativa $tentativa: HTTP $codigo — $(cat resposta.txt)"
+            [ "$codigo" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::error::O banco do Pingo não respondeu. Veja o painel do Supabase (pode ter pausado)."
+          exit 1
