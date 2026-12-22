@@ -94,6 +94,7 @@ h2{margin:0;font-size:28px;font-weight:900}
 @keyframes balanca{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 /* fim */
 .fim{background:var(--azul);color:#fff}
+html:has(body.fim){background:var(--azul)}
 .fim .tela{justify-content:center}
 .estrelas{display:flex;gap:10px;align-items:flex-end;justify-content:center}
 .semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:14px;font-weight:800;color:var(--cinza)}
@@ -165,6 +166,56 @@ h2{margin:0;font-size:28px;font-weight:900}
 .linkbtn{background:none;border:0;padding:0;color:var(--azul);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
 .btn-perigo{background:#C2410C;color:#fff}
 :focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+/* mundo do Pingo */
+.moeda{background:#fff;box-shadow:inset 0 0 0 2px #FFD66B;font-weight:900}
+.moeda-txt{font-size:14px;font-weight:800;color:#7A5A00}
+.linha-esp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cena{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+.cena-botao{border:0;background:none;padding:0;border-radius:18px;display:block;width:100%}
+.cena-caixa{padding:clamp(12px,2vw,24px)}
+.mundo-grade{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.bloco-mundo{display:flex;flex-direction:column;gap:10px;padding:20px}
+.mini{width:64px;height:64px;border-radius:18px;background:#F3F7FF;display:flex;align-items:center;justify-content:center;flex:none}
+.barrinha{height:14px;border-radius:999px;background:var(--linha);overflow:hidden}
+.barrinha i{display:block;height:100%;border-radius:999px;background:var(--laranja)}
+.abas-mundo .aba{font-size:18px;padding:10px 22px;min-height:50px}
+.sub-loja{font-size:22px;margin:8px 0 -6px}
+.loja{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item-loja{background:#fff;border:3px solid transparent;border-radius:22px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:170px}
+.item-loja .mini{width:84px;height:84px}
+.item-loja .nome{font-size:17px;font-weight:900;line-height:1.15}
+.item-loja .preco{font-size:16px;font-weight:900}
+.item-loja .preco span{display:inline-flex;align-items:center;gap:4px}
+.item-loja.sel{border-color:var(--laranja)}
+.item-loja.tem{background:var(--verde-claro)}
+.item-loja:disabled{cursor:default;opacity:1}
+.painel-loja{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:3;box-shadow:0 12px 30px rgba(28,35,64,.22)}
+.troco{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;flex:1 1 300px}
+.visor-troco{width:auto;flex:1 1 120px;height:auto;min-height:64px;font-size:44px;font-weight:900;background:#fff}
+.teclado-troco{flex:2 1 220px;gap:8px}
+.teclado-troco button{height:52px;font-size:26px;min-height:0;padding:0}
+.teclado-troco .btn-verde{font-size:22px}
+.cofre{background:var(--verde);color:#fff;border-radius:28px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:16px}
+.cofre .rende{background:rgba(255,255,255,.14);border-radius:18px;padding:14px 16px}
+.cofre-acao p{margin:0 0 8px;font-size:16px;font-weight:900}
+.cofre-acao div{display:flex;gap:8px;flex-wrap:wrap}
+.cofre-acao .btn-claro{background:#fff;box-shadow:0 4px 0 #0E4A28}
+.cofre-vazio{font-size:15px;font-weight:700;opacity:.9}
+.extrato{list-style:none;margin:0;padding:0}
+.extrato li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--linha);font-size:16px;font-weight:700}
+.extrato li:first-child{border-top:0}
+.extrato small{display:block;font-size:13px;color:var(--cinza)}
+.extrato .pos{color:var(--verde)}.extrato .neg{color:var(--marrom)}
+.ganhos-caixa{display:flex;flex-direction:column;gap:12px}
+.ganhos-topo{display:flex;align-items:center;justify-content:center;gap:10px}
+.ganhos-topo b{font-size:48px;font-weight:900;line-height:1}
+.ganhos-topo span{font-size:20px;font-weight:900;color:#7A5A00;align-self:flex-end;padding-bottom:4px}
+.ganhos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ganhos li{display:flex;justify-content:space-between;gap:12px;background:#F3F7FF;border-radius:12px;padding:10px 12px;font-size:16px;font-weight:700}
+.ganhos li.festa{background:var(--creme);color:var(--marrom)}
+.ganhos li.teto{background:#EEF0F5;color:var(--cinza)}
+.caixa-conta{margin:0;text-align:center;font-size:17px;font-weight:800;color:var(--cinza)}
+.caixa-conta b{color:var(--tinta);font-weight:900}
 </style>
 <script src="../config.js"></script>
 <script src="../vendor/supabase.js"></script>
@@ -266,6 +317,8 @@ function carregar() {
     if (c.estrelasArq === undefined) c.estrelasArq = Math.max(0, (c.estrelas || 0) - c.historico.reduce((t, l) => t + (l.estrelas || 0), 0));
     if (c.atualizado === undefined) { c.atualizado = Date.now(); c.sujo = true; }
     if (c.reinicio === undefined) c.reinicio = 0;
+    if (!c.mundo || !Array.isArray(c.mundo.ev)) c.mundo = { ev: [] };
+    if (c.pingosArq === undefined) c.pingosArq = 0;
   }
   return d;
 }
@@ -274,7 +327,7 @@ function salvar() {
   memoria = db;
   for (const c of db.criancas) {
     c.historico.sort((a, b) => a.ts - b.ts);
-    while (c.historico.length > MAX_LICOES && (c.historico[0].sinc || !db.conta)) { c.estrelasArq = (c.estrelasArq || 0) + (c.historico[0].estrelas || 0); c.historico.shift(); }
+    while (c.historico.length > MAX_LICOES && (c.historico[0].sinc || !db.conta)) { c.estrelasArq = (c.estrelasArq || 0) + (c.historico[0].estrelas || 0); c.pingosArq = (c.pingosArq || 0) + (c.historico[0].pingos || 0); c.historico.shift(); }
     c.historico.forEach((l, i) => { if (i < c.historico.length - 20 && (l.sinc || !db.conta)) l.itens.forEach(it => { it.tentativas = []; }); });
   }
   try { localStorage.setItem(CHAVE, JSON.stringify(db)); } catch (e) { }
@@ -310,8 +363,8 @@ const NUVEM = (function () {
     recuperar: async email => { ok(await sb.auth.resetPasswordForEmail(email, { redirectTo: volta })); },
     novaSenha: async senha => { ok(await sb.auth.updateUser({ password: senha })); },
     baixar: async cursor => {
-      const criancas = ok(await sb.from('criancas').select('id,nome,cor,hab,nivel,teclado,reinicio,atualizado'));
-      let q = sb.from('licoes').select('id,crianca_id,dia,ts,hab,ms,estrelas,itens,recebido_em').order('recebido_em', { ascending: true }).limit(PAGINA);
+      const criancas = ok(await sb.from('criancas').select('id,nome,cor,hab,nivel,teclado,reinicio,atualizado,mundo'));
+      let q = sb.from('licoes').select('id,crianca_id,dia,ts,hab,ms,estrelas,pingos,itens,recebido_em').order('recebido_em', { ascending: true }).limit(PAGINA);
       if (cursor) q = q.gt('recebido_em', cursor);
       return { criancas, licoes: ok(await q), pagina: PAGINA };
     },
@@ -343,9 +396,19 @@ const NUVEM = (function () {
   };
 })();
 
-function linhaCrianca(c) { return { id: c.id, nome: c.nome, cor: c.cor, hab: c.hab, nivel: c.nivel, teclado: !!c.teclado, reinicio: c.reinicio || 0, atualizado: c.atualizado || Date.now() }; }
-function linhaLicao(c, l) { return { id: l.id, crianca_id: c.id, dia: l.dia, ts: l.ts, hab: l.hab, ms: Math.max(0, Math.round(l.ms)), estrelas: l.estrelas, itens: l.itens }; }
+function linhaCrianca(c) { return { id: c.id, nome: c.nome, cor: c.cor, hab: c.hab, nivel: c.nivel, teclado: !!c.teclado, reinicio: c.reinicio || 0, atualizado: c.atualizado || Date.now(), mundo: { v: 1, ev: (c.mundo && c.mundo.ev) || [] } }; }
+function linhaLicao(c, l) { return { id: l.id, crianca_id: c.id, dia: l.dia, ts: l.ts, hab: l.hab, ms: Math.max(0, Math.round(l.ms)), estrelas: l.estrelas, pingos: l.pingos == null ? null : l.pingos, itens: l.itens }; }
 
+// eventos do mundo do Pingo: só de inclusão, a união de dois aparelhos nunca perde nada
+function eventosValidos(mu) { return (mu && Array.isArray(mu.ev) ? mu.ev : []).filter(e => e && typeof e.id === 'string' && typeof e.k === 'string' && Number.isFinite(Number(e.t))); }
+function juntarEventos(c, mu) {
+  c.mundo = c.mundo && Array.isArray(c.mundo.ev) ? c.mundo : { ev: [] };
+  const remotos = eventosValidos(mu), meus = new Set(c.mundo.ev.map(e => e.id)), deles = new Set(remotos.map(e => e.id));
+  let veio = false;
+  for (const e of remotos) if (!meus.has(e.id)) { c.mundo.ev.push(e); veio = true; }
+  if (c.mundo.ev.some(e => !deles.has(e.id))) c.sujo = true;
+  return veio;
+}
 function mesclar(remotas, licoes) {
   let mudou = false;
   const ids = new Set(remotas.map(r => r.id));
@@ -357,7 +420,7 @@ function mesclar(remotas, licoes) {
     const rr = Number(r.reinicio) || 0, ra = Number(r.atualizado) || 0;
     let c = db.criancas.find(x => x.id === r.id);
     if (!c) {
-      db.criancas.push({ id: r.id, nome: r.nome, cor: r.cor, hab: r.hab, nivel: r.nivel, teclado: !!r.teclado, reinicio: rr, atualizado: ra, estrelas: 0, estrelasArq: 0, sequencia: 0, ultimoDia: null, historico: [], sinc: true, sujo: false });
+      db.criancas.push({ id: r.id, nome: r.nome, cor: r.cor, hab: r.hab, nivel: r.nivel, teclado: !!r.teclado, reinicio: rr, atualizado: ra, estrelas: 0, estrelasArq: 0, pingosArq: 0, sequencia: 0, ultimoDia: null, historico: [], mundo: { ev: eventosValidos(r.mundo) }, sinc: true, sujo: false });
       mudou = true; continue;
     }
     c.sinc = true;
@@ -367,6 +430,7 @@ function mesclar(remotas, licoes) {
       if (c.nome !== r.nome || c.cor !== r.cor || !!c.teclado !== !!r.teclado) mudou = true;
       c.nome = r.nome; c.cor = r.cor; c.teclado = !!r.teclado; c.atualizado = ra;
     }
+    if (juntarEventos(c, r.mundo)) mudou = true;
     const l = linhaCrianca(c);
     if (l.hab !== r.hab || l.nivel !== r.nivel || l.nome !== r.nome || l.cor !== r.cor || l.teclado !== !!r.teclado || l.reinicio !== rr || l.atualizado !== ra) c.sujo = true;
   }
@@ -374,7 +438,7 @@ function mesclar(remotas, licoes) {
     const c = db.criancas.find(x => x.id === l.crianca_id); if (!c) continue;
     const ja = c.historico.find(x => x.id === l.id);
     if (ja) { ja.sinc = true; continue; }
-    c.historico.push({ id: l.id, dia: l.dia, ts: Number(l.ts), hab: l.hab, ms: l.ms, estrelas: l.estrelas, itens: l.itens || [], sinc: true });
+    c.historico.push({ id: l.id, dia: l.dia, ts: Number(l.ts), hab: l.hab, ms: l.ms, estrelas: l.estrelas, pingos: l.pingos == null ? null : Number(l.pingos), itens: l.itens || [], sinc: true });
     mudou = true;
   }
   for (const c of db.criancas) { c.historico.sort((a, b) => a.ts - b.ts); recalcular(c); }
@@ -424,7 +488,7 @@ async function rodarSinc() {
     sinc.rodando = false; salvar();
     const digitando = document.activeElement && document.activeElement.tagName === 'INPUT';
     if (acessoAntes !== temAcesso() && tela !== 'folha' && !digitando) { sinc.rodando = false; ir(telaInicial()); }
-    else if (mudou && ['perfis', 'inicio', 'pais', 'boasvindas'].indexOf(tela) >= 0 && !digitando && !modal) {
+    else if (mudou && ['perfis', 'inicio', 'pais', 'boasvindas', 'mundo'].indexOf(tela) >= 0 && !digitando && !modal) {
       if (tela === 'boasvindas' && db.criancas.length) tela = crianca() ? 'inicio' : 'perfis';
       render();
     } else atualizarSelo();
@@ -695,6 +759,187 @@ const IC = {
 function gota(t) { return '<svg width="' + t + '" height="' + Math.round(t * 1.08) + '" viewBox="0 0 120 130" aria-hidden="true"><path d="' + GOTA + '" fill="#2F4BC7"/></svg>'; }
 function avatar(c, extra) { return '<span class="avatar" style="background:' + c.cor + ';color:' + (TXT_COR[c.cor] || '#1C2340') + (extra || '') + '">' + esc(c.nome.trim().charAt(0).toUpperCase() || '?') + '</span>'; }
 
+/* ---------- Mundo do Pingo: pingos, loja, casa e cofrinho ----------
+   Os pingos são de mentirinha: não há compra com dinheiro de verdade.
+   O estado sai de duas fontes guardadas e sincronizadas:
+   - cada lição grava quantos pingos rendeu (licoes.pingos);
+   - compras, cofrinho, roupa e meta são eventos (criancas.mundo.ev), só de inclusão.
+   Saldo, itens e rendimento são recalculados a partir delas, então dois aparelhos sempre concordam. */
+const PRESENTE = 100, TETO_DIA = 120, RENDE_PCT = 5, RENDE_MAX = 25, MAX_EVENTOS = 2500;
+const MULT_BLOCO = [1, 1.2, 1.5, 1.5];
+const COMODOS = [
+  { id: 'sala', nome: 'Sala', preco: 0, x: 20, y: 168, cor: '#FFF6E6' },
+  { id: 'quarto', nome: 'Quarto', preco: 300, x: 132, y: 98, cor: '#EAF0FF' },
+  { id: 'cozinha', nome: 'Cozinha', preco: 400, x: 132, y: 168, cor: '#EAF6EF' },
+  { id: 'brinquedos', nome: 'Brinquedoteca', preco: 350, x: 20, y: 98, cor: '#FFF1E3' },
+  { id: 'jardim', nome: 'Jardim', preco: 350, x: 252, y: 150, cor: null }
+];
+const LIVROS = [[10, 20, '#E4572E'], [15, 22, '#2F4BC7'], [20, 21, '#FFC93C'], [26, 23, '#1F7A45'], [10, 38, '#1F7A45'], [16, 37, '#E4572E'], [22, 39, '#F6A6C1'], [10, 55, '#FFC93C'], [15, 54, '#2F4BC7'], [21, 56, '#E4572E'], [27, 55, '#BFE0FF']];
+const LOJA = [
+  // cômodos (a sala já vem com a casa)
+  { id: 'brinquedos', cat: 'casa', tipo: 'comodo', nome: 'Brinquedoteca', a: 'a', preco: 350 },
+  { id: 'quarto', cat: 'casa', tipo: 'comodo', nome: 'Quarto', a: 'o', preco: 300 },
+  { id: 'cozinha', cat: 'casa', tipo: 'comodo', nome: 'Cozinha', a: 'a', preco: 400 },
+  { id: 'jardim', cat: 'casa', tipo: 'comodo', nome: 'Jardim', a: 'o', preco: 350 },
+  // móveis: desenhados no espaço do cômodo (110 × 68; jardim 104 × 86)
+  { id: 'quadro', cat: 'casa', comodo: 'sala', nome: 'Quadro', a: 'o', preco: 60, bb: [40, 4, 32, 26], art: '<rect x="44" y="8" width="24" height="18" rx="2" fill="#BFE0FF" stroke="#9A5B20" stroke-width="2.5"/><path d="M46 24l7-8 5 5 4-3 5 6z" fill="#3E9B58"/>' },
+  { id: 'tapete', cat: 'casa', comodo: 'sala', nome: 'Tapete', a: 'o', preco: 70, bb: [14, 50, 88, 26], art: '<ellipse cx="58" cy="64" rx="40" ry="6" fill="#F28C28"/><ellipse cx="58" cy="64" rx="30" ry="3.4" fill="none" stroke="#FFF1E3" stroke-width="1.2"/>' },
+  { id: 'luminaria', cat: 'casa', comodo: 'sala', nome: 'Luminária', a: 'a', preco: 85, bb: [82, 14, 24, 56], art: '<rect x="93" y="30" width="3" height="35" fill="#4A5375"/><path d="M86 30h17l-4-12h-9z" fill="#FFD66B" stroke="#E0A100" stroke-width="1.5"/><rect x="88" y="64" width="13" height="4" rx="2" fill="#4A5375"/>' },
+  { id: 'sofa', cat: 'casa', comodo: 'sala', nome: 'Sofá', a: 'o', preco: 120, bb: [0, 32, 62, 38], art: '<rect x="6" y="36" width="50" height="16" rx="6" fill="#2F4BC7"/><rect x="4" y="46" width="54" height="13" rx="5" fill="#4763E0"/><rect x="2" y="42" width="9" height="19" rx="4" fill="#2F4BC7"/><rect x="51" y="42" width="9" height="19" rx="4" fill="#2F4BC7"/><rect x="8" y="60" width="4" height="8" fill="#1C2340"/><rect x="50" y="60" width="4" height="8" fill="#1C2340"/>' },
+  { id: 'abajur', cat: 'casa', comodo: 'quarto', nome: 'Abajur', a: 'o', preco: 60, bb: [62, 33, 24, 37], art: '<rect x="66" y="54" width="16" height="14" rx="2" fill="#C98B4E"/><rect x="72" y="46" width="3" height="8" fill="#4A5375"/><path d="M66 46h15l-3-9h-9z" fill="#BFE0FF" stroke="#7FB2E5" stroke-width="1.2"/>' },
+  { id: 'armario', cat: 'casa', comodo: 'quarto', nome: 'Guarda-roupa', a: 'o', preco: 140, bb: [80, 10, 30, 60], art: '<rect x="84" y="14" width="22" height="54" rx="2" fill="#C98B4E" stroke="#9A5B20" stroke-width="2"/><line x1="95" y1="16" x2="95" y2="66" stroke="#9A5B20" stroke-width="1.5"/><circle cx="92" cy="40" r="1.5" fill="#1C2340"/><circle cx="98" cy="40" r="1.5" fill="#1C2340"/>' },
+  { id: 'cama', cat: 'casa', comodo: 'quarto', nome: 'Cama', a: 'a', preco: 150, bb: [2, 26, 66, 44], art: '<rect x="6" y="30" width="6" height="38" rx="2" fill="#9A5B20"/><rect x="10" y="46" width="52" height="12" rx="3" fill="#FFFFFF" stroke="#DDE2EE"/><rect x="26" y="44" width="36" height="14" rx="3" fill="#F6A6C1"/><rect x="13" y="41" width="13" height="7" rx="3" fill="#FFFFFF" stroke="#DDE2EE"/><rect x="10" y="58" width="54" height="5" fill="#9A5B20"/><rect x="58" y="58" width="4" height="10" fill="#9A5B20"/>' },
+  { id: 'mesa', cat: 'casa', comodo: 'cozinha', nome: 'Mesa', a: 'a', preco: 140, bb: [68, 28, 42, 42], art: '<rect x="72" y="46" width="34" height="5" rx="2" fill="#C98B4E"/><rect x="75" y="51" width="3.5" height="17" fill="#9A5B20"/><rect x="100" y="51" width="3.5" height="17" fill="#9A5B20"/><path d="M86 46v-7h6v7z" fill="#2F4BC7"/><circle cx="89" cy="36" r="4" fill="#F28C28"/>' },
+  { id: 'fogao', cat: 'casa', comodo: 'cozinha', nome: 'Fogão', a: 'o', preco: 180, bb: [34, 30, 36, 40], art: '<rect x="38" y="38" width="28" height="30" rx="3" fill="#FFFFFF" stroke="#8A93B0" stroke-width="2"/><rect x="42" y="48" width="20" height="14" rx="2" fill="#4A5375"/><ellipse cx="46" cy="37" rx="4" ry="1.6" fill="#1C2340"/><ellipse cx="58" cy="37" rx="4" ry="1.6" fill="#1C2340"/>' },
+  { id: 'geladeira', cat: 'casa', comodo: 'cozinha', nome: 'Geladeira', a: 'a', preco: 200, bb: [2, 8, 34, 62], art: '<rect x="6" y="12" width="26" height="56" rx="4" fill="#FFFFFF" stroke="#8A93B0" stroke-width="2"/><line x1="6" y1="32" x2="32" y2="32" stroke="#8A93B0" stroke-width="2"/><rect x="26" y="18" width="2.5" height="9" rx="1" fill="#8A93B0"/><rect x="26" y="38" width="2.5" height="12" rx="1" fill="#8A93B0"/><circle cx="13" cy="22" r="2.5" fill="#E4572E"/>' },
+  { id: 'bola', cat: 'casa', comodo: 'brinquedos', nome: 'Bola', a: 'a', preco: 40, bb: [80, 47, 24, 24], art: '<circle cx="92" cy="59" r="9" fill="#FFD66B"/><path d="M92 50a9 9 0 0 1 0 18a4 9 0 0 1 0-18z" fill="#E4572E"/><path d="M92 50a4 9 0 0 1 0 18" fill="#2F4BC7"/><circle cx="92" cy="59" r="9" fill="none" stroke="#1C2340" stroke-width="1"/>' },
+  { id: 'ursinho', cat: 'casa', comodo: 'brinquedos', nome: 'Ursinho', a: 'o', preco: 70, bb: [46, 31, 28, 39], art: '<circle cx="60" cy="58" r="10" fill="#B9773E"/><circle cx="60" cy="44" r="8" fill="#B9773E"/><circle cx="53" cy="38" r="3.5" fill="#B9773E"/><circle cx="67" cy="38" r="3.5" fill="#B9773E"/><circle cx="57" cy="43" r="1.3" fill="#1C2340"/><circle cx="63" cy="43" r="1.3" fill="#1C2340"/><ellipse cx="60" cy="47" rx="3" ry="2" fill="#F3D3B0"/><ellipse cx="60" cy="59" rx="5.5" ry="6" fill="#F3D3B0"/>' },
+  { id: 'estante', cat: 'casa', comodo: 'brinquedos', nome: 'Estante de livros', a: 'a', preco: 120, bb: [2, 12, 38, 58], art: '<rect x="6" y="16" width="30" height="52" rx="2" fill="#C98B4E" stroke="#9A5B20" stroke-width="2"/><line x1="6" y1="33" x2="36" y2="33" stroke="#9A5B20" stroke-width="2"/><line x1="6" y1="50" x2="36" y2="50" stroke="#9A5B20" stroke-width="2"/>' + LIVROS.map(l => '<rect x="' + l[0] + '" y="' + l[1] + '" width="4" height="' + (l[1] < 30 ? 32 - l[1] : l[1] < 45 ? 49 - l[1] : 66 - l[1]) + '" fill="' + l[2] + '"/>').join('') },
+  { id: 'flores', cat: 'casa', comodo: 'jardim', nome: 'Flores', a: 'as', preco: 50, bb: [34, 64, 36, 24], art: '<path d="M42 86v-10M52 86v-13M62 86v-9" stroke="#3E9B58" stroke-width="2"/><circle cx="42" cy="75" r="4" fill="#F6A6C1"/><circle cx="52" cy="72" r="4" fill="#FFD66B"/><circle cx="62" cy="76" r="4" fill="#E4572E"/>' },
+  { id: 'arvore', cat: 'casa', comodo: 'jardim', nome: 'Árvore', a: 'a', preco: 100, bb: [-6, 10, 46, 78], art: '<rect x="12" y="44" width="8" height="42" rx="2" fill="#9A5B20"/><circle cx="16" cy="32" r="18" fill="#3E9B58"/><circle cx="8" cy="40" r="10" fill="#3E9B58"/><circle cx="26" cy="40" r="10" fill="#3E9B58"/><circle cx="11" cy="28" r="2.5" fill="#E4572E"/><circle cx="22" cy="36" r="2.5" fill="#E4572E"/>' },
+  { id: 'balanco', cat: 'casa', comodo: 'jardim', nome: 'Balanço', a: 'o', preco: 160, bb: [68, 18, 44, 70], art: '<path d="M72 86L78 22h24l6 64" fill="none" stroke="#9A5B20" stroke-width="3.5" stroke-linejoin="round"/><path d="M84 22v44M96 22v44" stroke="#4A5375" stroke-width="1.5"/><rect x="81" y="65" width="18" height="4" rx="1.5" fill="#F28C28"/>' },
+  // roupas do Pingo (desenhadas sobre a gota, 120 × 130)
+  { id: 'bone', cat: 'roupa', slot: 'cabeca', nome: 'Boné', a: 'o', preco: 30, art: '<path d="M34 50Q36 18 60 16Q84 18 86 50z" fill="#E4572E"/><path d="M60 50h40q6 0 2 7H58z" fill="#C2410C"/><circle cx="60" cy="17" r="4" fill="#C2410C"/>' },
+  { id: 'oculos', cat: 'roupa', slot: 'rosto', nome: 'Óculos', a: 'os', preco: 35, art: '<circle cx="46" cy="82" r="12" fill="none" stroke="#1C2340" stroke-width="3.5"/><circle cx="74" cy="82" r="12" fill="none" stroke="#1C2340" stroke-width="3.5"/><path d="M58 82h4" stroke="#1C2340" stroke-width="3.5"/>' },
+  { id: 'gravata', cat: 'roupa', slot: 'pescoco', nome: 'Gravata-borboleta', a: 'a', preco: 40, art: '<path d="M60 114l-14-8v16zM60 114l14-8v16z" fill="#E4572E"/><circle cx="60" cy="114" r="4" fill="#C2410C"/>' },
+  { id: 'festa', cat: 'roupa', slot: 'cabeca', nome: 'Chapéu de festa', a: 'o', preco: 40, art: '<path d="M42 52L60 2l18 50z" fill="#2F4BC7"/><path d="M48 36h24M53 22h14" stroke="#FFD66B" stroke-width="4"/><circle cx="60" cy="3" r="6" fill="#FFD66B"/>' },
+  { id: 'cachecol', cat: 'roupa', slot: 'pescoco', nome: 'Cachecol', a: 'o', preco: 45, art: '<path d="M26 104q34 14 68 0l2 9q-36 14-72 0z" fill="#2F4BC7"/><path d="M76 110l4 17h9l-6-18z" fill="#2F4BC7"/><path d="M36 109v8M48 112v8M60 113v8M72 112v8" stroke="#FFD66B" stroke-width="3"/>' },
+  { id: 'oculos-sol', cat: 'roupa', slot: 'rosto', nome: 'Óculos de sol', a: 'os', preco: 45, art: '<path d="M32 74h56v6q0 14-14 14q-11 0-14-10q-3 10-14 10q-14 0-14-14z" fill="#1C2340"/><path d="M38 79l7-3M70 79l7-3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>' },
+  { id: 'coroa', cat: 'roupa', slot: 'cabeca', nome: 'Coroa', a: 'a', preco: 90, art: '<path d="M36 54V28l12 12 12-18 12 18 12-12v26z" fill="#FFC93C" stroke="#E0A100" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="44" r="4" fill="#E4572E"/>' },
+  // veículos (desenhados direto na cena, no gramado da frente)
+  { id: 'skate', cat: 'veiculo', nome: 'Skate', a: 'o', preco: 150, bb: [18, 248, 44, 20], art: '<rect x="22" y="254" width="36" height="5" rx="2.5" fill="#E4572E"/><circle cx="29" cy="262" r="3" fill="#1C2340"/><circle cx="51" cy="262" r="3" fill="#1C2340"/>' },
+  { id: 'patinete', cat: 'veiculo', nome: 'Patinete', a: 'o', preco: 220, bb: [62, 230, 42, 40], art: '<path d="M70 262h20" stroke="#2F4BC7" stroke-width="4" stroke-linecap="round"/><path d="M88 262l4-26" stroke="#2F4BC7" stroke-width="3"/><path d="M86 236h12" stroke="#1C2340" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="263" r="4" fill="#1C2340"/><circle cx="92" cy="263" r="4" fill="#1C2340"/>' },
+  { id: 'bicicleta', cat: 'veiculo', nome: 'Bicicleta', a: 'a', preco: 400, bb: [101, 228, 56, 40], art: '<circle cx="114" cy="256" r="9" fill="none" stroke="#1C2340" stroke-width="2.5"/><circle cx="144" cy="256" r="9" fill="none" stroke="#1C2340" stroke-width="2.5"/><path d="M114 256l10-16h14l6 16M124 240l6 16h8M138 240l-2-6h-5M128 236h6" fill="none" stroke="#1F7A45" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' },
+  { id: 'carro', cat: 'veiculo', nome: 'Carro', a: 'o', preco: 1500, bb: [246, 228, 88, 42], art: '<path d="M252 258v-10l10-14h40l14 14h12v10z" fill="#E4572E"/><path d="M266 237h15v11h-21zM285 237h15l9 11h-24z" fill="#BFE0FF"/><circle cx="268" cy="259" r="7" fill="#1C2340"/><circle cx="314" cy="259" r="7" fill="#1C2340"/><circle cx="268" cy="259" r="2.5" fill="#DDE2EE"/><circle cx="314" cy="259" r="2.5" fill="#DDE2EE"/>' }
+];
+const ITEM = {}; LOJA.forEach(i => { ITEM[i.id] = i; });
+const CAT_LOJA = [['casa', 'Casa'], ['roupa', 'Roupas'], ['veiculo', 'Veículos']];
+const SLOTS = ['pescoco', 'rosto', 'cabeca'];
+const nomeComodo = id => (COMODOS.find(x => x.id === id) || {}).nome || '';
+function numero(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function moeda(t) { t = t || 24; return '<svg width="' + t + '" height="' + t + '" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#FFC93C" stroke="#E0A100" stroke-width="2"/><path d="M14 6c0 0-5 6-5 9.5a5 5 0 0 0 10 0C19 12 14 6 14 6z" fill="#B37400"/></svg>'; }
+
+// pingos de uma lição recém-terminada (fica gravado na lição; mudar a regra não mexe no passado)
+function calcularPingos(c, hab, itens) {
+  const e = etapa(hab), mult = MULT_BLOCO[e.bloco] || 1, d = hoje();
+  const dp = itens.filter(i => i.deprimeira).length, todas = itens.length && itens.every(i => i.acertou);
+  const partes = [{ t: 'Lição feita', v: 10 }];
+  const extra = Math.round(10 * mult) - 10;
+  if (extra > 0) partes.push({ t: BLOCOS[e.bloco].titulo + ' vale ×' + String(mult).replace('.', ','), v: extra });
+  if (dp === itens.length) partes.push({ t: 'Capricho: tudo certo de primeira', v: 5 });
+  else if (todas) partes.push({ t: 'Corrigiu o que errou', v: 3 });
+  if (!c.historico.some(l => l.dia === d)) {
+    const seq = (c.ultimoDia === diaAntes(1) ? (c.sequencia || 0) : 0) + 1;
+    if (seq % 7 === 0) partes.push({ t: seq + ' dias seguidos!', v: 20, festa: true });
+  }
+  let total = partes.reduce((s, p) => s + p.v, 0);
+  const jaHoje = c.historico.filter(l => l.dia === d).reduce((s, l) => s + (l.pingos || 0), 0);
+  const livre = Math.max(0, TETO_DIA - jaHoje);
+  if (total > livre) { partes.push({ t: 'Limite de ' + TETO_DIA + ' por dia', v: livre - total, teto: true }); total = livre; }
+  return { total, partes, hoje: jaHoje + total };
+}
+
+function proximoDomingo(t) { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + (7 - d.getDay())); return d.getTime(); }
+function rendimento(cofre) { return Math.min(RENDE_MAX, Math.floor(cofre * RENDE_PCT / 100)); }
+function textoEvento(e) {
+  const it = ITEM[e.i];
+  return { compra: 'Comprou: ' + (it ? it.nome : ''), guarda: 'Guardou no cofrinho', tira: 'Tirou do cofrinho', presente: 'Presente do Pingo', bonus: 'Bônus da família', rende: 'Rendimento do cofrinho' }[e.k] || '';
+}
+// estado completo do mundo de uma criança, recalculado das lições e dos eventos
+function mundo(c, agora) {
+  agora = agora || Date.now();
+  const ev = ((c.mundo && c.mundo.ev) || []).filter(e => e && typeof e.id === 'string' && Number.isFinite(Number(e.t)));
+  const fila = ev.map(e => ({ t: Number(e.t), id: e.id, e }));
+  for (const l of c.historico) if (l.pingos > 0) fila.push({ t: l.ts, id: l.id, l });
+  const g = ev.filter(e => e.k === 'guarda').map(e => Number(e.t));
+  if (g.length) for (let t = proximoDomingo(Math.min.apply(null, g)), n = 0; t <= agora && n < 600; t = proximoDomingo(t + 3600000), n++) fila.push({ t, id: 'rende-' + t, rende: true });
+  fila.sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const m = { carteira: c.pingosArq || 0, cofre: 0, rendeu: 0, tem: new Set(['sala']), vestido: {}, meta: null, extrato: [], hoje: 0, ganhou: c.pingosArq || 0 };
+  const d = hoje(new Date(agora));
+  const anota = (t, txt, v, onde) => { m.extrato.push({ t, txt, v, onde }); };
+  for (const x of fila) {
+    if (x.l) { m.carteira += x.l.pingos; m.ganhou += x.l.pingos; if (x.l.dia === d) m.hoje += x.l.pingos; anota(x.t, 'Lição: ' + etapa(x.l.hab).nome, x.l.pingos, 'carteira'); continue; }
+    if (x.rende) { const r = rendimento(m.cofre); if (r > 0) { m.cofre += r; m.rendeu += r; anota(x.t, 'Rendimento do cofrinho', r, 'cofre'); } continue; }
+    const e = x.e, v = Math.floor(Number(e.v) || 0), it = ITEM[e.i];
+    if (e.k === 'presente' || e.k === 'bonus') { if (v > 0 && v <= 1000) { m.carteira += v; m.ganhou += v; anota(x.t, textoEvento(e), v, 'carteira'); } }
+    else if (e.k === 'compra') {
+      if (!it || m.tem.has(it.id) || it.preco > m.carteira || (it.comodo && !m.tem.has(it.comodo))) continue;
+      m.carteira -= it.preco; m.tem.add(it.id); anota(x.t, textoEvento(e), -it.preco, 'carteira');
+      if (it.slot) m.vestido[it.slot] = it.id;
+      if (m.meta === it.id) m.meta = null;
+    }
+    else if (e.k === 'guarda') { if (v > 0 && v <= m.carteira) { m.carteira -= v; m.cofre += v; anota(x.t, textoEvento(e), v, 'cofre'); } }
+    else if (e.k === 'tira') { if (v > 0 && v <= m.cofre) { m.cofre -= v; m.carteira += v; anota(x.t, textoEvento(e), -v, 'cofre'); } }
+    else if (e.k === 'veste') {
+      if (it && it.slot && m.tem.has(it.id)) m.vestido[it.slot] = it.id;
+      else if (typeof e.i === 'string' && e.i.indexOf('sem-') === 0) delete m.vestido[e.i.slice(4)];
+    }
+    else if (e.k === 'meta') m.meta = it && !m.tem.has(it.id) ? it.id : null;
+  }
+  m.extrato.reverse();
+  m.proxRende = rendimento(m.cofre);
+  m.eventos = ev.length;
+  return m;
+}
+function novoEvento(c, e) {
+  c.mundo = c.mundo && Array.isArray(c.mundo.ev) ? c.mundo : { ev: [] };
+  if (c.mundo.ev.length >= MAX_EVENTOS && e.k !== 'compra') return false;
+  e.id = e.id || novoId('ev'); e.t = e.t || Date.now();
+  c.mundo.ev.push(e); c.sujo = true; salvar(); agendarSinc(600);
+  return true;
+}
+function garantirPresente(c) {
+  if (!c || (c.mundo && (c.mundo.ev || []).some(e => e.k === 'presente'))) return;
+  novoEvento(c, { id: 'presente-' + c.id, k: 'presente', v: PRESENTE });
+}
+
+/* desenhos */
+function pingoArte(vestido, humor) {
+  const v = vestido || {};
+  const olhos = humor === 'festa' ? '<path d="M38 80q8-8 16 0M66 80q8-8 16 0" fill="none" stroke="#1C2340" stroke-width="4" stroke-linecap="round"/>'
+    : '<circle cx="46" cy="82" r="9" fill="#1C2340"/><circle cx="74" cy="82" r="9" fill="#1C2340"/><circle cx="49" cy="79" r="3" fill="#fff"/><circle cx="77" cy="79" r="3" fill="#fff"/>';
+  const boca = humor === 'festa' ? '<path d="M44 96q16 18 32 0z" fill="#1C2340"/>' : '<path d="M48 100q12 10 24 0" fill="none" stroke="#1C2340" stroke-width="4" stroke-linecap="round"/>';
+  return '<path d="' + GOTA + '" fill="#fff" stroke="#C9D2EA" stroke-width="2"/>' + olhos + boca + '<circle cx="35" cy="95" r="6" fill="#FFB27A"/><circle cx="85" cy="95" r="6" fill="#FFB27A"/>' +
+    SLOTS.map(s => v[s] && ITEM[v[s]] ? ITEM[v[s]].art : '').join('');
+}
+function pingoVestido(tam, vestido, humor) { return '<svg width="' + tam + '" height="' + Math.round(tam * 1.08) + '" viewBox="0 -2 120 132" aria-hidden="true">' + pingoArte(vestido, humor) + '</svg>'; }
+function miniatura(it, t) {
+  if (it.cat === 'roupa') return '<svg width="' + t + '" height="' + t + '" viewBox="0 -2 120 132" aria-hidden="true">' + pingoArte({ [it.slot]: it.id }) + '</svg>';
+  if (it.tipo === 'comodo') {
+    const cor = (COMODOS.find(x => x.id === it.id) || {}).cor || '#D8F0D2';
+    return '<svg width="' + t + '" height="' + t + '" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18L20 5l16 13z" fill="#E4572E"/><rect x="7" y="17" width="26" height="19" fill="' + cor + '" stroke="#C98B4E" stroke-width="1.5"/>' +
+      (it.id === 'jardim' ? '<circle cx="20" cy="25" r="6" fill="#3E9B58"/><rect x="19" y="28" width="2.5" height="8" fill="#9A5B20"/>' : '<rect x="16" y="24" width="8" height="12" rx="1" fill="#C98B4E"/>') + '</svg>';
+  }
+  const b = it.bb, p = 3;
+  return '<svg width="' + t + '" height="' + t + '" viewBox="' + (b[0] - p) + ' ' + (b[1] - p) + ' ' + (Math.max(b[2], b[3]) + 2 * p) + ' ' + (Math.max(b[2], b[3]) + 2 * p) + '" aria-hidden="true">' + it.art + '</svg>';
+}
+function cenaCasa(m, rotulo) {
+  const tem = id => m.tem.has(id);
+  let s = '<svg class="cena" viewBox="0 0 360 272" role="img" aria-label="' + esc(rotulo || 'Casa do Pingo') + '">' +
+    '<rect width="360" height="272" rx="18" fill="#DCEBFF"/><circle cx="318" cy="38" r="18" fill="#FFD66B"/>' +
+    '<path d="M268 74q10-13 24-5q10-10 22 2q12 0 12 10h-64q-2-7 6-7z" fill="#fff"/><path d="M40 34q8-10 19-4q8-8 18 2q9 0 9 8H35q-1-6 5-6z" fill="#fff"/>' +
+    '<path d="M0 236h360v24a12 12 0 0 1-12 12H12A12 12 0 0 1 0 260z" fill="#8BCB7E"/>' +
+    '<rect x="196" y="46" width="16" height="34" fill="#C2410C"/><path d="M8 100L131 30l123 70z" fill="#E4572E"/>' +
+    '<rect x="18" y="96" width="226" height="142" fill="#E3D2B4"/>';
+  for (const r of COMODOS) {
+    const w = r.id === 'jardim' ? 104 : 110, h = r.id === 'jardim' ? 86 : 68;
+    if (tem(r.id)) {
+      if (r.cor) s += '<rect x="' + r.x + '" y="' + r.y + '" width="' + w + '" height="' + h + '" fill="' + r.cor + '"/><rect x="' + r.x + '" y="' + (r.y + h - 3) + '" width="' + w + '" height="3" fill="#D9C3A0"/>';
+      else s += '<path d="M' + r.x + ' ' + (r.y + 74) + 'h' + w + 'M' + (r.x + 4) + ' ' + (r.y + 66) + 'v20M' + (r.x + 100) + ' ' + (r.y + 66) + 'v20" stroke="#fff" stroke-width="2.5"/>';
+      s += '<g transform="translate(' + r.x + ',' + r.y + ')">' + LOJA.filter(i => i.comodo === r.id && tem(i.id)).map(i => i.art).join('');
+      if (r.id === 'sala') s += '<g transform="translate(58,24) scale(.34)">' + pingoArte(m.vestido) + '</g>';
+      s += '</g>';
+    } else {
+      s += '<rect x="' + (r.x + 4) + '" y="' + (r.y + 4) + '" width="' + (w - 8) + '" height="' + (h - 8) + '" rx="8" fill="#FFFFFF" fill-opacity=".55" stroke="#F28C28" stroke-width="2" stroke-dasharray="6 5"/>' +
+        '<g transform="translate(' + (r.x + w / 2 - 8) + ',' + (r.y + h / 2 - 26) + ')" fill="none" stroke="#9A3412" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></g>' +
+        '<text x="' + (r.x + w / 2) + '" y="' + (r.y + h / 2 + 6) + '" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11" font-weight="900" fill="#9A3412">' + esc(r.nome) + '</text>' +
+        '<text x="' + (r.x + w / 2) + '" y="' + (r.y + h / 2 + 19) + '" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11" font-weight="800" fill="#9A3412">' + numero(ITEM[r.id].preco) + ' pingos</text>';
+    }
+  }
+  s += LOJA.filter(i => i.cat === 'veiculo' && tem(i.id)).map(i => i.art).join('');
+  return s + '</svg>';
+}
+
 /* ---------- Navegação ---------- */
 const app = document.getElementById('app');
 let tela = telaInicial();
@@ -736,7 +981,7 @@ function formPerfil(primeiro) {
     '<label class="campo">Nome ou apelido da criança<input name="nome" maxlength="20" autocomplete="off" required data-foco></label>' +
     '<fieldset style="border:0;padding:0;margin:0"><legend class="campo" style="margin-bottom:8px">Cor do perfil</legend><div class="cores">' +
     CORES.map((c, i) => '<label><input type="radio" name="cor" value="' + c + '"' + (i === 0 ? ' checked' : '') + '><span style="background:' + c + '"></span><span class="sr">Cor ' + (i + 1) + '</span></label>').join('') + '</div></fieldset>' +
-    (db.consentimento ? '' : '<label style="display:flex;gap:12px;align-items:flex-start;font-size:16px;font-weight:700;line-height:1.4"><input type="checkbox" name="ok" required style="width:24px;height:24px;flex:none;margin-top:2px">Sou o responsável e autorizo guardar o progresso da criança neste aparelho. Sem conta, nada é enviado para a internet. Não há anúncios nem compras dentro do app.</label>') +
+    (db.consentimento ? '' : '<label style="display:flex;gap:12px;align-items:flex-start;font-size:16px;font-weight:700;line-height:1.4"><input type="checkbox" name="ok" required style="width:24px;height:24px;flex:none;margin-top:2px">Sou o responsável e autorizo guardar o progresso da criança neste aparelho. Sem conta, nada é enviado para a internet. Não há anúncios nem compras com dinheiro de verdade.</label>') +
     '<button class="btn btn-laranja" type="submit">Criar perfil</button>' +
     (primeiro ? '' : '<button class="btn btn-claro btn-pequeno" type="button" data-act="voltarPerfis">Cancelar</button>') + '</form>';
 }
@@ -752,6 +997,7 @@ VIEWS.novo = function () { return '<main class="tela" style="max-width:640px">' 
 
 VIEWS.inicio = function () {
   const c = crianca(); if (!c) return VIEWS.perfis();
+  garantirPresente(c);
   const e = etapa(c.hab), fezHoje = c.ultimoDia === hoje(), seq = sequenciaAtual(c);
   const terminou = c.hab === ETAPAS.length - 1 && c.nivel >= e.licoes;
   const fala = terminou ? 'Uau, ' + esc(c.nome) + '! Você terminou a trilha inteira do Pingo. Vamos revisar?' :
@@ -760,7 +1006,7 @@ VIEWS.inicio = function () {
   const blocoAtual = e.bloco, idsBloco = ETAPAS.map((x, i) => i).filter(i => ETAPAS[i].bloco === blocoAtual);
   return '<main class="tela"><div class="topo"><div class="marca">' + gota(36) + 'Pingo</div><div class="chips">' +
     '<span class="chip">' + IC.chama + seq + (seq === 1 ? ' dia seguido' : ' dias seguidos') + '</span>' +
-    '<span class="chip">' + IC.estrela() + c.estrelas + ' estrelas</span>' +
+    '<span class="chip">' + IC.estrela() + c.estrelas + ' estrelas</span>' + chipPingos(c) +
     '<button class="chip" data-act="trocar" aria-label="Trocar de criança" style="padding:6px 16px 6px 6px">' + avatar(c) + esc(c.nome) + '</button></div></div>' +
     '<div class="grade"><section class="heroi"><div style="display:flex;align-items:flex-end;gap:16px">' + mascote(140) + '<div class="fala" style="margin-bottom:36px">' + fala + '</div></div>' +
     '<div style="display:flex;flex-direction:column;gap:14px"><h1>' + (fezHoje ? 'Treino extra' : 'Lição de hoje') + '</h1>' +
@@ -773,7 +1019,7 @@ VIEWS.inicio = function () {
       const cls = i < c.hab || (i === c.hab && c.nivel >= h.licoes) ? 'feito' : i === c.hab ? 'atual' : '';
       const st = cls === 'feito' ? '<span class="status" style="color:#1F7A45">Concluído</span>' : cls === 'atual' ? '<span class="status" style="color:#9A3412">Você está aqui</span>' : '<span class="status" style="color:#4A5375" aria-label="Bloqueado">' + IC.cadeado + '</span>';
       return '<li class="' + cls + '"><span class="bola">' + esc(h.curto) + '</span><span class="nome">' + esc(h.nome) + '</span>' + st + '</li>';
-    }).join('') + '</ol></section></div>' +
+    }).join('') + '</ol></section>' + cartaoMundoInicio(c) + '</div>' +
     '<button class="link-pais" data-act="abrirPais">' + IC.cadeado + 'Área dos pais</button></main>';
 };
 
@@ -822,7 +1068,7 @@ VIEWS.fim = function () {
     '<section style="display:flex;flex-direction:column;gap:14px"><div class="cartao" style="display:flex;flex-direction:column;gap:18px"><div style="display:flex;align-items:center;gap:14px">' +
     '<span style="width:60px;height:60px;border-radius:18px;background:#FFF1E3;display:flex;align-items:center;justify-content:center">' + IC.chama.replace(/22/g, '34') + '</span><div><p style="margin:0;font-size:26px;font-weight:900">' + seq + (seq === 1 ? ' dia seguido' : ' dias seguidos') + '</p><p class="peq" style="margin:0;font-size:17px">' + msg + '</p></div></div>' +
     '<div class="semana">' + dias.map(d => { const dt = new Date(d + 'T12:00:00'); return '<div><i class="' + (praticou.has(d) ? 'sim' : '') + '"></i>' + nomes[dt.getDay()] + '</div>'; }).join('') + '</div></div>' +
-    '<button class="btn btn-laranja" data-act="inicio" data-foco>Voltar para o início</button></section></div></main>';
+    cartaoPingosFim(c, f) + '<button class="btn btn-laranja" data-act="inicio" data-foco>Voltar para o início</button></section></div></main>';
 };
 
 VIEWS.conta = function () {
@@ -1131,6 +1377,7 @@ VIEWS.pais = function () {
     return '<div class="item"><span class="tag" style="background:' + (ok >= 4 ? '#EAF6EF;color:#1F7A45' : '#FFF1E3;color:#9A3412') + '">' + esc(etapa(l.hab).curto) + '</span><div class="info"><p style="font-weight:800">' + esc(etapa(l.hab).nome) + '</p><p class="peq">' + dataBonita(l.dia) + ' · ' + ok + ' de 5 de primeira · ' + Math.max(1, Math.round(l.ms / 60000)) + ' min</p></div>' +
       '<button class="btn btn-claro btn-pequeno" data-act="replay" data-id="' + l.id + '" aria-label="Ver replay da lição de ' + dataBonita(l.dia) + '">Replay</button></div>';
   }).join('') : '<p class="peq" style="margin:0">As lições aparecem aqui depois da primeira prática.</p>') + '</div></section>';
+  html += cartaoMundoPais(c);
   html += cartaoAssinatura();
   html += cartaoConta();
   html += '<section class="cartao" style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:22px">Ajustes de '  + esc(c.nome) + '</h2>' +
@@ -1139,6 +1386,149 @@ VIEWS.pais = function () {
     (confirmaApagar ? '<button class="btn btn-pequeno" style="background:#C2410C;color:#fff" data-act="apagarCrianca">Confirmar: apagar perfil e dados</button><button class="btn btn-claro btn-pequeno" data-act="cancelaApagar">Cancelar</button>' : '<button class="btn btn-claro btn-pequeno" data-act="pedeApagar">Apagar perfil e dados</button>') + '</div>' +
     '</section></main>';
   return html;
+};
+
+/* ---------- Telas do mundo do Pingo ---------- */
+const ONDE = { sala: 'na sala', quarto: 'no quarto', cozinha: 'na cozinha', brinquedos: 'na brinquedoteca', jardim: 'no jardim' };
+const DO = { sala: 'da', quarto: 'do', cozinha: 'da', brinquedos: 'da', jardim: 'do' };
+let mundoAba = 'casa', lojaCat = 'casa', lojaSel = null, lojaDigitado = '', lojaErros = 0, lojaMsg = null, cofreMsg = null, bonusMsg = null;
+function chipPingos(c) {
+  const m = mundo(c);
+  return '<button class="chip moeda" data-act="mundo" aria-label="' + numero(m.carteira) + ' pingos. Abrir o mundo do Pingo">' + moeda(30) + numero(m.carteira) + '<span class="moeda-txt">pingos</span></button>';
+}
+function cartaoMeta(m) {
+  if (!m.meta) return '';
+  const it = ITEM[m.meta], pct = Math.min(100, Math.round(100 * m.carteira / it.preco)), falta = it.preco - m.carteira;
+  return '<section class="cartao bloco-mundo"><div class="linha-esp"><p class="rotulo" style="color:#2F4BC7">Minha meta</p><button class="linkbtn" data-act="tirarMeta" style="font-size:15px;min-height:44px">Trocar</button></div>' +
+    '<div style="display:flex;align-items:center;gap:14px"><span class="mini">' + miniatura(it, 46) + '</span><div style="flex:1;display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:20px;font-weight:900">' + esc(it.nome) + '</p>' +
+    '<div class="barrinha" role="progressbar" aria-valuemin="0" aria-valuemax="' + it.preco + '" aria-valuenow="' + Math.min(m.carteira, it.preco) + '" aria-label="Progresso da meta"><i style="width:' + pct + '%"></i></div>' +
+    '<p class="peq" style="margin:0;font-size:15px">' + (falta > 0 ? numero(Math.min(m.carteira, it.preco)) + ' de ' + numero(it.preco) + ' · faltam ' + numero(falta) : 'Já dá para comprar!') + '</p></div></div>' +
+    (falta <= 0 ? '<button class="btn btn-laranja btn-pequeno" data-act="irLoja" data-id="' + it.id + '">Comprar agora</button>' : '') + '</section>';
+}
+function textoRende(m) {
+  if (!m.cofre) return 'Guarde pingos aqui: todo domingo eles rendem ' + RENDE_PCT + '%.';
+  const bruto = Math.floor(m.cofre * RENDE_PCT / 100);
+  if (!bruto) return 'Com 20 pingos ou mais guardados, o cofrinho começa a render todo domingo.';
+  return RENDE_PCT + '% de ' + numero(m.cofre) + ' = ' + numero(bruto) + (bruto > RENDE_MAX ? ', mas o máximo é ' + RENDE_MAX + ' por semana.' : '. Quanto mais você guarda, mais rende.');
+}
+function abaCasa(c, m) {
+  const tem = LOJA.filter(i => m.tem.has(i.id) && i.tipo !== 'comodo').length;
+  const vest = SLOTS.map(s => m.vestido[s]).filter(Boolean).map(id => ITEM[id].nome.toLowerCase());
+  return '<div class="grade mundo-grade"><section class="cartao cena-caixa">' + cenaCasa(m, 'Casa do Pingo de ' + c.nome) +
+    '<p class="peq" style="margin:10px 0 0;font-size:15px;text-align:center">' + (tem ? tem + (tem === 1 ? ' coisa comprada' : ' coisas compradas') : 'A casa está vazia. Que tal comprar a primeira coisa?') + (vest.length ? ' · o Pingo está de ' + vest.join(', ') : '') + '</p></section>' +
+    '<div style="display:flex;flex-direction:column;gap:16px">' + cartaoMeta(m) +
+    '<section class="cartao bloco-mundo" style="background:#EAF6EF"><p class="rotulo" style="color:#1F7A45">Cofrinho</p><p style="margin:0;font-size:22px;font-weight:900;color:#1F7A45">' + numero(m.cofre) + ' guardados</p>' +
+    '<p style="margin:0;font-size:16px;font-weight:700">' + (m.proxRende ? 'Domingo rende +' + m.proxRende + ' sozinho.' : textoRende(m)) + '</p><button class="btn btn-claro btn-pequeno" data-act="mundoAba" data-aba="cofrinho">Abrir o cofrinho</button></section>' +
+    '<button class="btn btn-laranja" data-act="mundoAba" data-aba="loja">Ir para a loja</button></div></div>';
+}
+function painelLoja(c, m) {
+  if (lojaMsg) return '<div class="painel-loja aviso aviso-ok" role="status">' + IC.check + '<div class="txt"><p class="tit">Comprado!</p><p>' + esc(lojaMsg.nome) + ' já é do Pingo. ' + (lojaMsg.conta ? esc(lojaMsg.conta) + ' ' : '') + 'Sobraram ' + numero(m.carteira) + ' pingos.</p></div><button class="btn btn-verde btn-pequeno" data-act="mundoAba" data-aba="casa">Ver a casa</button><button class="btn btn-claro btn-pequeno" data-act="lojaFechar">Continuar</button></div>';
+  if (!lojaSel) return '';
+  const it = ITEM[lojaSel];
+  if (it.comodo && !m.tem.has(it.comodo)) return '<div class="painel-loja aviso aviso-neutro" role="status"><div class="txt"><p class="tit">Primeiro, compre o cômodo</p><p>' + esc(it.nome) + ' vai ' + ONDE[it.comodo] + '. Compre ' + DO[it.comodo].replace(/^d/, '') + ' ' + esc(nomeComodo(it.comodo).toLowerCase()) + ' antes.</p></div><button class="btn btn-claro btn-pequeno" data-act="lojaFechar">Fechar</button></div>';
+  if (it.preco > m.carteira) {
+    const falta = it.preco - m.carteira;
+    return '<div class="painel-loja aviso aviso-neutro" role="status"><div class="txt"><p class="tit">Faltam ' + numero(falta) + ' pingos</p><p>' + esc(it.nome) + ' custa ' + numero(it.preco) + ' e você tem ' + numero(m.carteira) + '. ' + numero(it.preco) + ' − ' + numero(m.carteira) + ' = ' + numero(falta) + '.' + (m.cofre ? ' No cofrinho tem mais ' + numero(m.cofre) + '.' : '') + '</p></div>' +
+      (m.meta === it.id ? '<span class="selo selo-ok" style="align-self:center">É sua meta</span>' : '<button class="btn btn-laranja btn-pequeno" data-act="virarMeta" data-id="' + it.id + '">Virar minha meta</button>') + '<button class="btn btn-claro btn-pequeno" data-act="lojaFechar">Fechar</button></div>';
+  }
+  const pd = it.preco - it.preco % 10, pu = it.preco % 10;
+  const dica = lojaErros ? '<p class="erro-txt" style="margin:6px 0 0">Quase! ' + (pu && pd ? 'Faça em duas partes: ' + numero(m.carteira) + ' − ' + numero(pd) + ' = ' + numero(m.carteira - pd) + ', depois tire mais ' + pu + '.' : 'Tire ' + numero(it.preco) + ' de ' + numero(m.carteira) + ' com calma.') + '</p>' : '';
+  return '<div class="painel-loja aviso aviso-neutro" role="group" aria-label="Pergunta do troco"><div class="txt"><p class="tit" style="font-size:21px">Você tem ' + numero(m.carteira) + ' e ' + it.a + ' ' + esc(it.nome.toLowerCase()) + (it.a.length > 1 ? ' custam ' : ' custa ') + numero(it.preco) + '. Quanto sobra?</p>' + dica + '</div>' +
+    '<div class="troco"><div class="visor visor-troco" aria-label="Sua resposta" aria-live="polite">' + esc(lojaDigitado) + '</div><div class="teclado teclado-troco">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => '<button class="btn btn-claro" data-act="lojaTecla" data-k="' + k + '">' + k + '</button>').join('') +
+    '<button class="btn btn-claro" data-act="lojaApagar" aria-label="Apagar">' + IC.borracha + '</button><button class="btn btn-claro" data-act="lojaTecla" data-k="0">0</button><button class="btn btn-verde" data-act="lojaOk"' + (lojaDigitado ? '' : ' disabled') + '>OK</button></div></div><button class="btn btn-claro btn-pequeno" data-act="lojaFechar">Agora não</button></div>';
+}
+function abaLoja(c, m) {
+  let h = '<div class="abas" role="tablist" aria-label="Seções da loja">' + CAT_LOJA.map(x => '<button class="aba' + (lojaCat === x[0] ? ' sel' : '') + '" role="tab" aria-selected="' + (lojaCat === x[0]) + '" data-act="lojaCat" data-cat="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+  const card = it => {
+    const tem = m.tem.has(it.id), usando = it.slot && m.vestido[it.slot] === it.id, trava = it.comodo && !m.tem.has(it.comodo), caro = it.preco > m.carteira;
+    let preco;
+    if (tem) preco = it.slot ? (usando ? '<span class="ok-txt">Usando · tirar</span>' : '<span style="color:#2F4BC7">É seu · usar</span>') : '<span class="ok-txt">É seu</span>';
+    else preco = '<span style="color:' + (trava || caro ? '#4A5375' : '#7A5A00') + '">' + moeda(18) + numero(it.preco) + '</span>';
+    const act = tem ? (it.slot ? 'data-act="vestir" data-id="' + it.id + '"' : 'disabled') : 'data-act="lojaItem" data-id="' + it.id + '"';
+    return '<button class="item-loja' + (lojaSel === it.id ? ' sel' : '') + (tem ? ' tem' : '') + '" ' + act + '><span class="mini">' + miniatura(it, 64) + '</span><span class="nome">' + esc(it.nome) + '</span><span class="preco">' + preco + '</span>' +
+      (trava && !tem ? '<span class="peq" style="font-size:13px">' + IC.cadeado.replace(/20/g, '14') + ' precisa ' + DO[it.comodo] + ' ' + esc(nomeComodo(it.comodo).toLowerCase()) + '</span>' : '') + '</button>';
+  };
+  if (lojaCat === 'casa') {
+    for (const r of COMODOS) {
+      const itens = LOJA.filter(i => i.comodo === r.id || (i.tipo === 'comodo' && i.id === r.id));
+      h += '<h2 class="sub-loja">' + esc(r.nome) + (r.preco && !m.tem.has(r.id) ? ' <span class="peq" style="font-size:15px">(cômodo fechado)</span>' : '') + '</h2><div class="loja">' + itens.map(card).join('') + '</div>';
+    }
+  } else h += '<div class="loja">' + LOJA.filter(i => i.cat === lojaCat).map(card).join('') + '</div>';
+  return h + painelLoja(c, m);
+}
+function abaCofrinho(c, m) {
+  const valores = q => [10, 20, 50, 100].filter(v => v <= q);
+  const botoes = (q, act) => valores(q).map(v => '<button class="btn btn-claro btn-pequeno" data-act="' + act + '" data-v="' + v + '">' + v + '</button>').join('') + (q > 0 && valores(q).indexOf(q) < 0 ? '<button class="btn btn-claro btn-pequeno" data-act="' + act + '" data-v="' + q + '">Tudo (' + numero(q) + ')</button>' : '');
+  return '<div class="grade mundo-grade"><div style="display:flex;flex-direction:column;gap:16px"><section class="cofre"><div class="metricas" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="metrica"><b>' + numero(m.carteira) + '</b><span>na mão</span></div><div class="metrica"><b>' + numero(m.cofre) + '</b><span>no cofrinho</span></div></div>' +
+    '<div class="rende"><p style="margin:0;font-size:18px;font-weight:900">' + (m.proxRende ? 'Domingo o cofrinho rende +' + m.proxRende : 'O cofrinho rende todo domingo') + '</p><p style="margin:4px 0 0;font-size:15px;line-height:1.4">' + textoRende(m) + '</p>' + (m.rendeu ? '<p style="margin:6px 0 0;font-size:15px">Já rendeu ' + numero(m.rendeu) + ' pingos ao todo.</p>' : '') + '</div>' +
+    (cofreMsg ? '<p role="status" style="margin:0;font-size:17px;font-weight:900">' + esc(cofreMsg) + '</p>' : '') +
+    '<div class="cofre-acao"><p>Guardar</p><div>' + (m.carteira ? botoes(m.carteira, 'guardar') : '<span class="cofre-vazio">Sem pingos na mão agora.</span>') + '</div></div>' +
+    '<div class="cofre-acao"><p>Tirar</p><div>' + (m.cofre ? botoes(m.cofre, 'tirar') : '<span class="cofre-vazio">O cofrinho está vazio.</span>') + '</div></div></section></div>' +
+    '<section class="cartao"><h2 style="font-size:22px;margin-bottom:10px">Extrato</h2>' + (m.extrato.length ? '<ul class="extrato">' + m.extrato.slice(0, 20).map(x => '<li><span>' + esc(x.txt) + '<small>' + dataBonita(hoje(new Date(x.t))) + (x.onde === 'cofre' ? ' · cofrinho' : '') + '</small></span><b class="' + (x.v < 0 ? 'neg' : 'pos') + '">' + (x.v > 0 ? '+' : '−') + numero(Math.abs(x.v)) + '</b></li>').join('') + '</ul>' : '<p class="peq" style="margin:0">Ainda não tem nada aqui. Faça uma lição para ganhar pingos!</p>') + '</section></div>';
+}
+VIEWS.mundo = function () {
+  const c = crianca(); if (!c) return VIEWS.perfis();
+  const m = mundo(c);
+  const abas = [['casa', 'Casa'], ['loja', 'Loja'], ['cofrinho', 'Cofrinho']];
+  return '<main class="tela"><div class="barra"><button class="icone" data-act="inicio" aria-label="Voltar para o início">' + IC.voltar + '</button><h1 style="flex:1;font-size:clamp(28px,4vw,38px)">' + { casa: 'Casa do Pingo', loja: 'Loja do Pingo', cofrinho: 'Meu cofrinho' }[mundoAba] + '</h1>' +
+    '<span class="chip moeda" aria-label="' + numero(m.carteira) + ' pingos na mão">' + moeda(30) + numero(m.carteira) + '<span class="moeda-txt">pingos</span></span></div>' +
+    '<nav class="abas abas-mundo" aria-label="Mundo do Pingo">' + abas.map(a => '<button class="aba' + (mundoAba === a[0] ? ' sel' : '') + '" aria-current="' + (mundoAba === a[0] ? 'page' : 'false') + '" data-act="mundoAba" data-aba="' + a[0] + '">' + a[1] + '</button>').join('') + '</nav>' +
+    (mundoAba === 'loja' ? abaLoja(c, m) : mundoAba === 'cofrinho' ? abaCofrinho(c, m) : abaCasa(c, m)) + '</main>';
+};
+function cartaoMundoInicio(c) {
+  const m = mundo(c);
+  return '<section class="cartao" style="display:flex;flex-direction:column;gap:12px"><div class="linha-esp"><h2>Casa do Pingo</h2><span class="chip moeda" style="min-height:40px;padding:6px 12px;font-size:17px;background:#F3F7FF">' + moeda(24) + numero(m.carteira) + '</span></div>' +
+    '<button class="cena-botao" data-act="mundo" aria-label="Abrir a casa do Pingo">' + cenaCasa(m, 'Casa do Pingo') + '</button>' +
+    (m.meta ? '<p class="peq" style="margin:0;font-size:16px">Meta: ' + esc(ITEM[m.meta].nome) + ' · ' + (m.carteira >= ITEM[m.meta].preco ? 'já dá para comprar!' : 'faltam ' + numero(ITEM[m.meta].preco - m.carteira)) + '</p>' : '<p class="peq" style="margin:0;font-size:16px">Cada lição dá pingos para mobiliar a casa, vestir o Pingo e encher o cofrinho.</p>') +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-claro btn-pequeno" data-act="mundo" data-aba="loja">Loja</button><button class="btn btn-claro btn-pequeno" data-act="mundo" data-aba="cofrinho">Cofrinho</button></div></section>';
+}
+function cartaoPingosFim(c, f) {
+  const p = f.pingos; if (!p) return '';
+  const m = mundo(c), antes = m.carteira - p.total;
+  return '<div class="cartao ganhos-caixa"><div class="ganhos-topo">' + moeda(44) + '<b>+' + p.total + '</b><span>pingos</span></div>' +
+    (p.total ? '<ul class="ganhos">' + p.partes.map(x => '<li class="' + (x.festa ? 'festa' : x.teto ? 'teto' : '') + '"><span>' + esc(x.t) + '</span><b>' + (x.v > 0 ? '+' : '−') + Math.abs(x.v) + '</b></li>').join('') + '</ul><p class="caixa-conta">Seu caixa: ' + numero(antes) + ' + ' + p.total + ' = <b>' + numero(m.carteira) + '</b></p>'
+      : '<p style="margin:0;font-size:17px;font-weight:700">Hoje você já ganhou o máximo de ' + TETO_DIA + ' pingos. Amanhã tem mais! Treinar um pouco todo dia vale mais que muito num dia só.</p>') +
+    '<button class="btn btn-claro btn-pequeno" data-act="mundo">Gastar na casa do Pingo</button></div>';
+}
+function cartaoMundoPais(c) {
+  const m = mundo(c), itens = LOJA.filter(i => m.tem.has(i.id)).length;
+  return '<section class="cartao" style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:22px">Mundo do Pingo</h2>' +
+    '<p style="margin:0;font-size:16px;font-weight:600;line-height:1.45">A cada lição, ' + esc(c.nome) + ' ganha pingos (de mentirinha, sem dinheiro de verdade) para mobiliar a casa do Pingo e guardar no cofrinho, que rende ' + RENDE_PCT + '% por semana. Para comprar, responde quanto sobra de troco. Ganho máximo: ' + TETO_DIA + ' pingos por dia.</p>' +
+    '<div class="metricas" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"><div class="metrica" style="background:#F3F7FF"><b>' + numero(m.carteira) + '</b><span>na mão</span></div><div class="metrica" style="background:#EAF6EF"><b>' + numero(m.cofre) + '</b><span>no cofrinho</span></div><div class="metrica" style="background:#FFF1E3"><b>' + itens + '</b><span>itens comprados</span></div><div class="metrica" style="background:#F3F7FF"><b>' + numero(m.ganhou + m.rendeu) + '</b><span>ganhos ao todo</span></div></div>' +
+    '<p style="margin:0;font-size:16px;font-weight:800">Dar um bônus por esforço</p><div style="display:flex;gap:10px;flex-wrap:wrap">' + [10, 20, 50].map(v => '<button class="btn btn-claro btn-pequeno" data-act="bonus" data-v="' + v + '">+' + v + ' pingos</button>').join('') + '</div>' +
+    (bonusMsg ? '<p class="ok-txt" role="status" style="margin:0">' + esc(bonusMsg) + '</p>' : '') +
+    (m.extrato.length ? '<details><summary class="linkbtn" style="min-height:44px;display:flex;align-items:center">Ver o extrato</summary><ul class="extrato">' + m.extrato.slice(0, 30).map(x => '<li><span>' + esc(x.txt) + '<small>' + dataBonita(hoje(new Date(x.t))) + (x.onde === 'cofre' ? ' · cofrinho' : '') + '</small></span><b class="' + (x.v < 0 ? 'neg' : 'pos') + '">' + (x.v > 0 ? '+' : '−') + numero(Math.abs(x.v)) + '</b></li>').join('') + '</ul></details>' : '') + '</section>';
+}
+const ACOES_MUNDO = {
+  mundo: d => { const c = crianca(); if (!c) return; garantirPresente(c); mundoAba = d.aba || 'casa'; lojaSel = null; lojaMsg = null; cofreMsg = null; ir('mundo'); },
+  mundoAba: d => { mundoAba = d.aba; lojaSel = null; lojaMsg = null; cofreMsg = null; render(); window.scrollTo(0, 0); },
+  irLoja: d => { const it = ITEM[d.id]; mundoAba = 'loja'; lojaCat = it ? it.cat : 'casa'; lojaMsg = null; ACOES_MUNDO.lojaItem(d); window.scrollTo(0, 0); },
+  lojaCat: d => { lojaCat = d.cat; lojaSel = null; lojaMsg = null; render(); },
+  lojaItem: d => {
+    const c = crianca(), m = mundo(c), it = ITEM[d.id]; if (!it || m.tem.has(it.id)) return;
+    lojaSel = it.id; lojaErros = 0; lojaMsg = null; lojaDigitado = '';
+    if (m.carteira >= it.preco && !(it.comodo && !m.tem.has(it.comodo))) falar('Você tem ' + m.carteira + '. ' + it.nome + ' custa ' + it.preco + '. Quanto sobra?');
+    render();
+    const p = app.querySelector('.painel-loja'); if (p && p.scrollIntoView) p.scrollIntoView({ block: 'nearest' });
+  },
+  lojaTecla: d => { lojaDigitado = (lojaDigitado + d.k).replace(/^0+(?=\d)/, '').slice(0, 5); render(); },
+  lojaApagar: () => { lojaDigitado = lojaDigitado.slice(0, -1); render(); },
+  lojaOk: () => {
+    const c = crianca(), m = mundo(c), it = ITEM[lojaSel]; if (!it || !lojaDigitado) return;
+    const certo = m.carteira - it.preco, v = Number(lojaDigitado);
+    if (v !== certo && lojaErros < 1) { lojaErros++; lojaDigitado = ''; falar('Quase! Tenta de novo.'); return render(); }
+    const acertou = v === certo; lojaDigitado = '';
+    novoEvento(c, { k: 'compra', i: it.id });
+    lojaMsg = { nome: it.nome, conta: acertou ? '' : 'A conta era ' + numero(m.carteira) + ' − ' + numero(it.preco) + ' = ' + numero(certo) + '.' };
+    lojaSel = null; render(); falar(acertou ? 'Isso! Comprado!' : 'Comprado! A conta era ' + certo);
+  },
+  lojaFechar: () => { lojaSel = null; lojaMsg = null; render(); },
+  virarMeta: d => { const c = crianca(); novoEvento(c, { k: 'meta', i: d.id }); render(); },
+  tirarMeta: () => { const c = crianca(); novoEvento(c, { k: 'meta', i: '' }); render(); },
+  vestir: d => { const c = crianca(), m = mundo(c), it = ITEM[d.id]; if (!it || !it.slot) return; novoEvento(c, { k: 'veste', i: m.vestido[it.slot] === it.id ? 'sem-' + it.slot : it.id }); render(); },
+  guardar: d => { const c = crianca(), m = mundo(c), v = Math.floor(Number(d.v)); if (!(v > 0 && v <= m.carteira)) return; if (novoEvento(c, { k: 'guarda', v })) cofreMsg = 'Guardou ' + numero(v) + '. Agora o cofrinho tem ' + numero(m.cofre + v) + '.'; render(); },
+  tirar: d => { const c = crianca(), m = mundo(c), v = Math.floor(Number(d.v)); if (!(v > 0 && v <= m.cofre)) return; if (novoEvento(c, { k: 'tira', v })) cofreMsg = 'Tirou ' + numero(v) + '. Agora tem ' + numero(m.carteira + v) + ' na mão.'; render(); },
+  bonus: d => { const c = db.criancas.find(x => x.id === paisAba); const v = Math.floor(Number(d.v)); if (!c || !(v > 0)) return; garantirPresente(c); novoEvento(c, { k: 'bonus', v }); bonusMsg = 'Bônus de ' + v + ' pingos dado a ' + c.nome + '.'; render(); }
 };
 
 /* ---------- Quadro de escrita ---------- */
@@ -1210,12 +1600,14 @@ function terminarLicao() {
     if (c.nivel >= etapa(c.hab).licoes) { if (c.hab < ETAPAS.length - 1) { const b0 = etapa(c.hab).bloco; c.hab++; c.nivel = 0; novoBloco = etapa(c.hab).bloco !== b0; } else terminouTudo = true; subiu = true; }
     marcar(c);
   }
-  c.historico.push({ id: novoId('lic'), ts: Date.now(), dia: d, hab: L.hab, itens: L.itens, ms: Date.now() - L.inicio, estrelas, sinc: false });
+  garantirPresente(c);
+  const pingos = calcularPingos(c, L.hab, L.itens);
+  c.historico.push({ id: novoId('lic'), ts: Date.now(), dia: d, hab: L.hab, itens: L.itens, ms: Date.now() - L.inicio, estrelas, pingos: pingos.total, sinc: false });
   recalcular(c); salvar(); agendarSinc(400);
-  fimInfo = { deprimeira: dp, estrelas, passou, subiu, terminouTudo, novoBloco };
+  fimInfo = { deprimeira: dp, estrelas, passou, subiu, terminouTudo, novoBloco, pingos };
   licao = null; tracos = [];
   ir('fim');
-  falar('Lição feita! Você ganhou ' + estrelas + (estrelas === 1 ? ' estrela' : ' estrelas'));
+  falar('Lição feita! Você ganhou ' + estrelas + (estrelas === 1 ? ' estrela' : ' estrelas') + (pingos.total ? ' e ' + pingos.total + ' pingos' : ''));
 }
 
 /* ---------- Replay ---------- */
@@ -1283,7 +1675,7 @@ const ACOES = {
   inicio: () => ir('inicio'),
   abrirPais: () => { const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4); desafio = { a, b, erro: false }; ir('portao'); },
   voltarCrianca: () => { confirmaApagar = false; ir(telaInicial()); },
-  abaPais: d => { paisAba = d.id; confirmaApagar = false; render(); },
+  abaPais: d => { paisAba = d.id; confirmaApagar = false; bonusMsg = null; render(); },
   novaCrianca: () => ir('novo'),
   replay: d => abrirReplay(d.id),
   replayDeNovo: () => { if (modal && modal.depois) modal.depois(); },
@@ -1337,6 +1729,7 @@ const ACOES = {
   },
   apagarCrianca: () => { const ap = db.criancas.find(x => x.id === paisAba); if (ap && ap.sinc) db.apagadas.push(ap.id); agendarSinc(0); db.criancas = db.criancas.filter(x => x.id !== paisAba); if (db.ativa === paisAba) db.ativa = null; paisAba = null; confirmaApagar = false; salvar(); db.criancas.length ? render() : ir('boasvindas'); }
 };
+Object.assign(ACOES, ACOES_MUNDO);
 function guardarForm() {
   const e = app.querySelector('input[name=email]'), s2 = app.querySelector('input[name=senha]'), ok = app.querySelector('input[name=ok]');
   if (e) contaEmail = e.value.trim(); if (s2) contaSenha = s2.value; if (ok) contaOk = ok.checked;
@@ -1376,7 +1769,7 @@ app.addEventListener('submit', e => {
   if (e.target.dataset.form === 'perfil') {
     const nome = String(fd.get('nome') || '').trim().slice(0, 20); if (!nome) return;
     db.consentimento = true;
-    const c = { id: novoId('cri'), nome, cor: String(fd.get('cor') || CORES[0]), hab: 0, nivel: 0, estrelas: 0, estrelasArq: 0, sequencia: 0, ultimoDia: null, teclado: false, reinicio: 0, atualizado: Date.now(), sujo: true, sinc: false, historico: [] };
+    const c = { id: novoId('cri'), nome, cor: String(fd.get('cor') || CORES[0]), hab: 0, nivel: 0, estrelas: 0, estrelasArq: 0, sequencia: 0, ultimoDia: null, teclado: false, reinicio: 0, atualizado: Date.now(), sujo: true, sinc: false, historico: [], mundo: { ev: [] }, pingosArq: 0 };
     db.criancas.push(c); db.ativa = c.id; salvar(); agendarSinc(0); paisAba = null; ir('inicio');
   } else if (e.target.dataset.form === 'aceite') { enviarAceite(fd);
   } else if (e.target.dataset.form === 'conta') { enviarConta(fd);
@@ -1389,7 +1782,7 @@ app.addEventListener('submit', e => {
 });
 app.addEventListener('keydown', e => { if (e.key === 'Escape' && modal) { modal = null; render(); } });
 
-window.PINGO_TEST = { recognize, rasterize, NET, novaLicao, dica, mesclar, temAcesso, ETAPAS, BLOCOS, resultado, salvar, get db() { return db; } };
+window.PINGO_TEST = { mundo, calcularPingos, novoEvento, ITEM, LOJA, recognize, rasterize, NET, novaLicao, dica, mesclar, temAcesso, ETAPAS, BLOCOS, resultado, salvar, get db() { return db; } };
 window.addEventListener('online', () => agendarSinc(200));
 window.addEventListener('offline', () => { db.estadoSinc = 'offline'; atualizarSelo(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') agendarSinc(1000); });
